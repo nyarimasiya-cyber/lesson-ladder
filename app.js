@@ -556,7 +556,7 @@ function vParent(){
   <details class="more" ${kids.length?"":"open"}><summary>Add a learner</summary>
   <form class="form" id="addForm">
     <label for="new-name">First name<input id="new-name" required maxlength="30" autocomplete="off"></label>
-    <label for="new-grade">Grade<select id="new-grade"><option value="0">Grade R</option><option value="7">Grade 7</option><option value="8" selected>Grade 8</option><option value="9">Grade 9</option></select></label>
+    <label for="new-grade">Grade<select id="new-grade"><option value="0">Grade R</option><option value="7">Grade 7</option><option value="8" selected>Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option></select></label>
     <div><button class="btn" type="submit">Add learner</button></div>
   </form></details>
   <details class="more"><summary>Family code</summary>
@@ -614,7 +614,7 @@ function effortPanel(k){
 }
 
 /* parents move a child to another grade, e.g. at the start of a new school year */
-const APP_GRADES = [0,7,8,9];
+const APP_GRADES = [0,7,8,9,10];
 function gradeBox(k){
   const g = +k.grade, next = APP_GRADES.find(x=>x>g), cg = S.confirmGrade && S.confirmGrade.id===k.id ? +S.confirmGrade.g : null;
   return `<details class="more" id="gradebox" ${cg!=null?"open":""}><summary>🎓 Change grade (now Grade ${gradeLabel(g)})</summary>
