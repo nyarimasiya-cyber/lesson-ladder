@@ -613,6 +613,17 @@ function effortPanel(k){
   </section>`;
 }
 
+/* parents move a child to another grade, e.g. at the start of a new school year */
+const APP_GRADES = [0,7,8,9];
+function gradeBox(k){
+  const g = +k.grade, next = APP_GRADES.find(x=>x>g), cg = S.confirmGrade && S.confirmGrade.id===k.id ? +S.confirmGrade.g : null;
+  return `<details class="more" id="gradebox" ${cg!=null?"open":""}><summary>🎓 Change grade (now Grade ${gradeLabel(g)})</summary>
+    <p class="muted" style="margin:0 0 10px">New school year? Move ${esc(k.name)} up a grade. All past work and marks are kept, and the app then shows the subjects, topics and tests for the new grade.</p>
+    ${cg!=null ? `<div class="banner"><b>Move ${esc(k.name)} from Grade ${gradeLabel(g)} to Grade ${gradeLabel(cg)}?</b><div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn" data-act="pgrade-yes" data-id="${esc(k.id)}" data-g="${cg}">Yes, move to Grade ${gradeLabel(cg)}</button><button class="btn ghost" data-act="pgrade-no">Cancel</button></div></div>`
+      : `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end">${next!=null?`<button class="btn" data-act="pgrade-ask" data-id="${esc(k.id)}" data-g="${next}">Move up to Grade ${gradeLabel(next)}</button>`:`<span class="muted">Grade ${gradeLabel(g)} is the highest grade in the app for now.</span>`}
+        <label style="font-size:14px">Or choose a grade<select id="p-grade" data-id="${esc(k.id)}">${APP_GRADES.map(x=>`<option value="${x}" ${x===g?"selected":""}>Grade ${gradeLabel(x)}</option>`).join("")}</select></label></div>`}
+  </details>`;
+}
 function vPChild(){
   const k = pkid(); if(!k) return vParent();
   const mine = topicsFor(k), sm = kidSummary(k, mine);
@@ -635,6 +646,7 @@ function vPChild(){
     const x = kidSummary(k, mine.filter(t=>t.subject===s));
     return `<button class="tile" data-act="psubj" data-s="${s}"><b>${esc(sname(s,k.grade))}</b>
       <span class="muted">${x.tried}/${x.total} tested · ${x.avg==null?"no tests yet":x.avg+"%"}${x.weak?` · <span class="warnword">${x.weak} weak</span>`:""}</span></button>`;}).join("")}</div>
+  ${gradeBox(k)}
   <div class="tools" ${S.tview?"hidden":""}>${S.confirmRemove===k.id
     ? `<span>Remove ${esc(k.name)}? Their results are kept but hidden.</span><button class="btn ghost danger" data-act="remove" data-id="${esc(k.id)}">Yes, remove</button><button class="btn ghost" data-act="cancelremove">Cancel</button>`
     : `<button class="btn ghost danger" data-act="askremove" data-id="${esc(k.id)}">Remove learner</button>`}</div>`;
@@ -935,6 +947,10 @@ document.addEventListener("click", async e=>{
     if(z.i<z.items.length-1){ z.i++; z.picked=null; z.checked=false; z.tried=[]; render(); window.scrollTo(0,0); }
     else finishQuiz();
   }
+  else if(act==="pgrade-ask"){ S.confirmGrade = {id:b.dataset.id, g:+b.dataset.g}; render(); }
+  else if(act==="pgrade-no"){ S.confirmGrade = null; render(); }
+  else if(act==="pgrade-yes"){ const k = S.learners.find(x=>x.id===b.dataset.id); if(!k) return; const g = +b.dataset.g, {id:_i, ...rest} = k;
+    write("learners", k.id, {...rest, grade:g}); k.grade = g; S.confirmGrade = null; S.note = `${k.name} is now in Grade ${gradeLabel(g)}. Past work and marks are kept.`; render(); }
   else if(act==="askremove"){ S.confirmRemove=b.dataset.id; render(); }
   else if(act==="cancelremove"){ S.confirmRemove=null; render(); }
   else if(act==="remove"){ const id=b.dataset.id; S.confirmRemove=null; famRef.collection("learners").doc(id).delete().catch(()=>{}); if(S.learnerId===id){ S.learnerId=null; pref.del("ll-learner"); } }
@@ -994,6 +1010,7 @@ if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").cat
 startFirebase();
 
 document.addEventListener("change", e=>{
+  if(e.target.id==="p-grade"){ const g = +e.target.value, k = S.learners.find(x=>x.id===e.target.dataset.id); if(k && g!==+k.grade){ S.confirmGrade = {id:k.id, g}; render(); } return; }
   if(e.target.id!=="npick") return;
   if(e.target.value==="all"){ S.nall = true; } else { S.nall = false; S.npage = +e.target.value; }
   render(); document.querySelector(".notes")?.scrollIntoView({block:"start"});
