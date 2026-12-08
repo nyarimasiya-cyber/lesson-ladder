@@ -1,8 +1,8 @@
 # Lesson Ladder
 
-CAPS-aligned learning for Grade 7 to 9. Every topic has four steps: **Learn** (notes), **Practise** (5 questions with hints, not marked), **Test** (10 marked questions) and a **Chapter test** (20 exam-style questions). Wrong answers become weak spots to fix, and parents get a progress report. It installs like an app on PCs and phones and syncs progress through a free Firebase database.
+CAPS-aligned learning for Grade R and Grades 4 to 10. Every topic has four steps: **Learn** (notes), **Practise** (5 questions with hints, not marked), **Test** (10 marked questions) and a **Chapter test** (20 exam-style questions). Wrong answers become weak spots to fix, and parents get a progress report. It installs like an app on PCs and phones and syncs progress through a free Firebase database.
 
-**Subjects:** Grade 7: Mathematics, History and Geography. Grades 8 and 9: Mathematics, Natural Sciences, English HL, Afrikaans FAL, Social Sciences (History and Geography), Life Orientation.
+**Subjects:** Grades 4–6: Mathematics, Natural Sciences and Technology, English HL, Afrikaans FAL, Social Sciences (History and Geography) and Life Skills, all four terms. Grade 7: Mathematics, History and Geography. Grades 8 and 9: Mathematics, Natural Sciences, English HL, Afrikaans FAL, Social Sciences (History and Geography), Life Orientation.
 
 ---
 
