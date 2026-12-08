@@ -69,7 +69,7 @@ topicIP(5,"g5-afr-tye","afr",2,"Taalstrukture en -konvensies","Tye en woordorde"
 <ul><li>Ek <b>speel</b> sokker.</li>
 <li>Vandag <b>speel</b> ek sokker. (If you start with a time word, the verb still comes second and the subject moves after it.)</li></ul>
 <h2>STOMPI (order of the rest of the sentence)</h2>
-<p><b>S</b>ubject – <b>T</b>yd (verb) – <b>T</b>ime – <b>O</b>bject/manner – <b>M</b>anier – <b>P</b>lek (place) – <b>I</b>nfinitive. Simplified: <b>wie – doen – wanneer – hoe – waar</b>.</p>
+<p>After the subject and the verb, the other parts usually follow this order: <b>T</b>yd (time) – <b>O</b>bjek (object) – <b>M</b>anier (manner: how) – <b>P</b>lek (place) – <b>I</b>nfinitief (extra verbs at the end). Remember it as <b>S</b>ubjek + werkwoord + <b>TOMPI</b>. Simplified: <b>wie – doen – wanneer – hoe – waar</b>.</p>
 <div class="ex"><b>Voorbeeld</b>Ek <b>ry</b> elke dag met die bus skool toe. (who – does – when – how – where)</div>
 <h2>Hede (present)</h2>
 <p>Hy <b>lees</b> 'n boek.</p>
