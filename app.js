@@ -556,7 +556,7 @@ function vParent(){
   <details class="more" ${kids.length?"":"open"}><summary>Add a learner</summary>
   <form class="form" id="addForm">
     <label for="new-name">First name<input id="new-name" required maxlength="30" autocomplete="off"></label>
-    <label for="new-grade">Grade<select id="new-grade"><option value="0">Grade R</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8" selected>Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></label>
+    <label for="new-grade">Grade<select id="new-grade"><option value="0">Grade R</option><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8" selected>Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></label>
     <div><button class="btn" type="submit">Add learner</button></div>
   </form></details>
   <details class="more"><summary>Family code</summary>
@@ -614,7 +614,7 @@ function effortPanel(k){
 }
 
 /* parents move a child to another grade, e.g. at the start of a new school year */
-const APP_GRADES = [0,4,5,6,7,8,9,10,11,12];
+const APP_GRADES = [0,1,2,3,4,5,6,7,8,9,10,11,12];
 function gradeBox(k){
   const g = +k.grade, next = APP_GRADES.find(x=>x>g), cg = S.confirmGrade && S.confirmGrade.id===k.id ? +S.confirmGrade.g : null;
   return `<details class="more" id="gradebox" ${cg!=null?"open":""}><summary>🎓 Change grade (now Grade ${gradeLabel(g)})</summary>

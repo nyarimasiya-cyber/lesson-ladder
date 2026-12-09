@@ -7,4 +7,5 @@ function ipq(x){ const [q, right, wrong, e, h] = x, pos = IP_SPREAD[(ipn++) % IP
 function topicIP(grade, id, subject, term, strand, title, notes, pq, qs, cq){
   const t = {id, grade, term, subject, strand, title, notes, pq:pq.map(ipq), qs:qs.map(ipq), cq:cq.map(ipq)};
   TOPICS.push(t); TOPIC[id] = t;
+  if(typeof G_RAW!=="undefined"){ const g = G_RAW[grade] = G_RAW[grade] || {}; (g[subject] = g[subject] || []).push(...[...qs, ...cq, ...pq].map(([q, right, wrong, e])=>({q, right, wrong, e, topic:id}))); }
 }

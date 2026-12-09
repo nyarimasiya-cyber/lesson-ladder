@@ -10,10 +10,10 @@
       const name = SUBJ_SHORT[subject]||subject;
       [1,2,3,4].forEach(term=>{
         const pool = items.filter(x=>TOPIC[x.topic] && TOPIC[x.topic].term===term); if(pool.length < 10) return;
-        const n = Math.max(1, Math.round(pool.length/25)), topics = [...new Set(pool.map(x=>TOPIC[x.topic].title))];
+        const n = Math.max(1, Math.round(pool.length/(grade<=3?15:25))), topics = [...new Set(pool.map(x=>TOPIC[x.topic].title))];
         for(let t=0;t<n;t++){
           const mine = pool.filter((_,i)=>i%n===t);
-          defineTest(`g${grade}-${subject}-t${term}-${t+1}`, {grade, subject, kind:"mc", minutes:30,
+          defineTest(`g${grade}-${subject}-t${term}-${t+1}`, {grade, subject, kind:"mc", minutes:grade<=3?20:30,
             title:`${name} Term ${term} Test ${t+1} · Multiple choice`,
             intro:MC_INTRO(`Grade ${grade} ${name} Term ${term}: ${topics.join(", ")}`), mc:placeMC(mine, si*3 + term*5 + t*7 + grade)});
         }
