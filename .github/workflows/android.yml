@@ -45,5 +45,5 @@ jobs:
         run: |
           git config user.name "Lesson Ladder build"
           git config user.email "build@users.noreply.github.com"
-          tail -c 20000 build-log.txt > android/last-build-log.txt
+          grep -v "^\s*at " build-log.txt | tail -c 20000 > android/last-build-log.txt
           git add android/last-build-log.txt && git commit -m "Android build log" && git pull --rebase && git push
