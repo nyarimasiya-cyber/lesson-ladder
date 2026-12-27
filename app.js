@@ -147,11 +147,17 @@ const fmtDate = t => new Date(t).toLocaleDateString("en-ZA",{day:"numeric",month
 
 /* ---------- install ---------- */
 let installEvt = null;
-const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const inApp = /LessonLadderApp/.test(navigator.userAgent);
+const standalone = () => inApp || window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isAndroid = /android/i.test(navigator.userAgent) && !inApp;
+const APK = "./lesson-ladder.apk";
+const installBtn = () => inApp ? "" : isAndroid ? `<a class="btn-link" href="${APK}" download>Get the app</a>` : installEvt ? `<button data-act="install">Install app</button>` : "";
 window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); installEvt=e; nav(); });
 window.addEventListener("appinstalled", ()=>{ installEvt=null; nav(); });
 const installTip = () => standalone() ? "" :
+  isAndroid ? `<div class="tip"><b>Get the Lesson Ladder app for Android</b>
+  <ol style="margin:6px 0 0;padding-left:20px"><li><a href="${APK}" download><b>Tap here to download the app</b></a>.</li><li>Open the downloaded file (<b>lesson-ladder.apk</b>) from your notifications or Downloads.</li><li>If your phone asks, allow installing from this source, then tap <b>Install</b>.</li><li>Open <b>Lesson Ladder</b> from your apps. Use the same family code as before.</li></ol></div>` :
   isIOS ? `<div class="tip"><b>Add this app to your iPhone home screen</b> (open this page in <b>Safari</b> first)
   <p style="margin:8px 0 2px"><b>iPhones on iOS 26:</b></p><ol style="margin:0;padding-left:20px"><li>Tap the <b>☰</b> or <b>•••</b> button next to the web address.</li><li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li></ol>
   <p style="margin:8px 0 2px"><b>iPhones on iOS 18 or earlier:</b></p><ol style="margin:0;padding-left:20px"><li>Tap the <b>Share</b> button (square with an arrow) at the bottom.</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>
@@ -161,11 +167,11 @@ const installTip = () => standalone() ? "" :
 /* ---------- views ---------- */
 function nav(){
   const n = document.getElementById("nav"); const l = learner();
-  if(S.mode!=="ready"){ n.innerHTML = installEvt?`<button data-act="install">Install app</button>`:""; return; }
+  if(S.mode!=="ready"){ n.innerHTML = installBtn(); return; }
   if(S.tview){ n.innerHTML = `<button data-act="teachback">← Back to Teacher</button>`; return; }
-  if(S.family && S.family.teacher){ n.innerHTML = `${installEvt ? `<button data-act="install">Install app</button>` : ""}<button data-act="teacher" aria-pressed="true">Teacher</button>${S.parentOk?`<button data-act="lockparent">Lock</button>`:""}`; return; }
+  if(S.family && S.family.teacher){ n.innerHTML = `${installBtn()}<button data-act="teacher" aria-pressed="true">Teacher</button>${S.parentOk?`<button data-act="lockparent">Lock</button>`:""}`; return; }
   n.innerHTML = `
-    ${installEvt ? `<button data-act="install">Install app</button>` : ""}
+    ${installBtn()}
     ${l ? `<button data-act="home" aria-pressed="${!["parent","pick","parentlock"].includes(S.view)}">${esc(l.name)} · Gr ${gradeLabel(l.grade)}</button>` : ""}
     <button data-act="pick" aria-pressed="${S.view==="pick"}">${l?"Switch":"Learners"}</button>
     <button data-act="parent" aria-pressed="${S.view==="parent"||S.view==="parentlock"}">Parent</button>`;
