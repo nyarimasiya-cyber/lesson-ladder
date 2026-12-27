@@ -28,7 +28,9 @@ jobs:
         env:
           VERSION_CODE: '${{ github.run_number }}'
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'temporary-key' }}
-        run: gradle assembleRelease --no-daemon
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee ../build-log.txt
       - name: Publish the app file on the website
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk lesson-ladder.apk
@@ -38,3 +40,10 @@ jobs:
           git commit -m "Android app build ${{ github.run_number }}" || exit 0
           git pull --rebase
           git push
+      - name: Save the build log if it failed
+        if: failure()
+        run: |
+          git config user.name "Lesson Ladder build"
+          git config user.email "build@users.noreply.github.com"
+          tail -c 20000 build-log.txt > android/last-build-log.txt
+          git add android/last-build-log.txt && git commit -m "Android build log" && git pull --rebase && git push
